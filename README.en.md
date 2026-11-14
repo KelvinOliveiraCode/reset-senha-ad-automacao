@@ -6,7 +6,7 @@
 
 ## What it is
 
-**Active Directory password-reset automation**: a **Python CLI** that orchestrates resetting a user's password (via **PowerShell AD**, with a replaceable client) and **generates a support ticket** for every attempt — including failures, to keep the trail in the queue. It is an educational IT-support automation lab.
+**Active Directory password-reset automation**: a **Python CLI** that orchestrates resetting a user's password (via **PowerShell AD**, with a replaceable client) and **generates a support ticket** for every attempt, including failures, to keep the trail in the queue. It is an educational IT-support automation lab.
 
 ## Status
 
@@ -14,10 +14,10 @@ An educational lab, working and tested (8 tests).
 
 ## Features
 
-- **Orchestrator** (`orchestrator.py`): `PasswordResetOrchestrator.reset(username, new_password)` — validates input, runs the reset and produces a `ResetResult`.
+- **Orchestrator** (`orchestrator.py`): `PasswordResetOrchestrator.reset(username, new_password)`, validates input, runs the reset and produces a `ResetResult`.
 - **AD client** (`ad_client.py`): the `AdClient` protocol + the `PowerShellAdClient` implementation (calls the `src/Reset-SenhaAD.ps1` script); injectable client for tests.
 - **Ticket** (`ticket.py`): `TicketGenerator.generate` creates a `Ticket` with an id and action (`password_reset`).
-- **CLI**: `reset-senha-ad <username> <new_password> [--resolved-by suporte-ti]`.
+- CLI: `reset-senha-ad <username> <new_password> [--resolved-by suporte-ti]`.
 
 ## Architecture
 
@@ -40,7 +40,7 @@ flowchart LR
 
 ## Repository layout
 
-```
+```text
 reset-senha-ad-automacao/
 ├── pyproject.toml · BRIEF.md
 ├── src/Reset-SenhaAD.ps1          # PowerShell script called by the client
@@ -76,7 +76,7 @@ PYTHONPATH=src python -m pytest tests/
 
 ## Technical decisions and trade-offs
 
-- **AD client as an injectable Protocol**: testable without a real domain; the PowerShell implementation talks to AD for real.
+- AD client as an injectable Protocol: testable without a real domain; the PowerShell implementation talks to AD for real.
 - **Ticket always generated** (even on failure): preserves the audit trail in the support queue.
 
 ## Known limitations and roadmap
@@ -90,4 +90,4 @@ An individual project by Kelvin Oliveira, built with orchestrated AI agents and 
 
 ## License and author
 
-MIT — Copyright (c) 2026 Kelvin Rebelo de Oliveira. Author: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfolio](https://kelvinoliveiracode.github.io/portfolio/)
+MIT. Copyright (c) 2026 Kelvin Rebelo de Oliveira. Author: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfolio](https://kelvinoliveiracode.github.io/portfolio/)

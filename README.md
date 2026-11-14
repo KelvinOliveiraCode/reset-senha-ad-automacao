@@ -6,7 +6,7 @@
 
 ## O que é
 
-**Automação de reset de senha do Active Directory**: uma **CLI em Python** que orquestra o reset da senha de um usuário (via **PowerShell AD**, cliente substituível) e **gera um ticket de suporte** para cada tentativa — inclusive as que falham, para manter o rastro na fila. É um laboratório educacional de automação de Suporte TI.
+**Automação de reset de senha do Active Directory**: uma **CLI em Python** que orquestra o reset da senha de um usuário (via **PowerShell AD**, cliente substituível) e **gera um ticket de suporte** para cada tentativa, inclusive as que falham, para manter o rastro na fila. É um laboratório educacional de automação de Suporte TI.
 
 ## Status
 
@@ -14,10 +14,10 @@ Laboratório educacional funcional e testado (8 testes).
 
 ## Funcionalidades
 
-- **Orquestrador** (`orchestrator.py`): `PasswordResetOrchestrator.reset(username, new_password)` — valida entrada, executa o reset e gera o `ResetResult`.
+- **Orquestrador** (`orchestrator.py`): `PasswordResetOrchestrator.reset(username, new_password)`, valida entrada, executa o reset e gera o `ResetResult`.
 - **Cliente AD** (`ad_client.py`): protocolo `AdClient` + implementação `PowerShellAdClient` (chama o script `src/Reset-SenhaAD.ps1`); cliente injetável para testes.
 - **Ticket** (`ticket.py`): `TicketGenerator.generate` cria um `Ticket` com id e ação (`password_reset`).
-- **CLI**: `reset-senha-ad <username> <new_password> [--resolved-by suporte-ti]`.
+- CLI: `reset-senha-ad <username> <new_password> [--resolved-by suporte-ti]`.
 
 ## Arquitetura
 
@@ -40,7 +40,7 @@ flowchart LR
 
 ## Estrutura do repositório
 
-```
+```text
 reset-senha-ad-automacao/
 ├── pyproject.toml · BRIEF.md
 ├── src/Reset-SenhaAD.ps1          # script PowerShell chamado pelo cliente
@@ -76,7 +76,7 @@ PYTHONPATH=src python -m pytest tests/
 
 ## Decisões técnicas e trade-offs
 
-- **Cliente AD como Protocol injetável**: testável sem domínio real; a impl PowerShell chama o AD de verdade.
+- Cliente AD como Protocol injetável: testável sem domínio real; a impl PowerShell chama o AD de verdade.
 - **Ticket sempre gerado** (mesmo em falha): preserva o rastro de auditoria na fila de suporte.
 
 ## Limitações conhecidas e roadmap
@@ -90,4 +90,4 @@ Projeto individual de Kelvin Oliveira, construído com agentes de IA orquestrado
 
 ## Licença e autor
 
-MIT — Copyright (c) 2026 Kelvin Rebelo de Oliveira. Autor: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfólio](https://kelvinoliveiracode.github.io/portfolio/)
+MIT. Copyright (c) 2026 Kelvin Rebelo de Oliveira. Autor: [Kelvin Oliveira](https://github.com/KelvinOliveiraCode) · [Portfólio](https://kelvinoliveiracode.github.io/portfolio/)
